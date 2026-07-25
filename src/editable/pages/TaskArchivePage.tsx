@@ -70,17 +70,17 @@ function pageHref(basePath: string, category: string, page: number) {
 }
 
 const taskGrid: Record<TaskKey, string> = {
-  article: 'grid gap-7 md:grid-cols-2 xl:grid-cols-3',
-  listing: 'grid gap-5 xl:grid-cols-2',
-  classified: 'grid gap-5 sm:grid-cols-2 xl:grid-cols-3',
-  image: 'columns-1 gap-5 [column-fill:_balance] sm:columns-2 xl:columns-3',
-  sbm: 'grid gap-5 md:grid-cols-2 xl:grid-cols-3',
-  pdf: 'grid gap-5 md:grid-cols-2 xl:grid-cols-3',
+  article: 'grid gap-6 sm:grid-cols-2 lg:grid-cols-3',
+  listing: 'grid gap-5 md:grid-cols-2',
+  classified: 'grid gap-5 sm:grid-cols-2 lg:grid-cols-3',
+  image: 'columns-1 gap-5 [column-fill:_balance] sm:columns-2 lg:columns-3',
+  sbm: 'grid gap-5 md:grid-cols-2 lg:grid-cols-3',
+  pdf: 'grid gap-5 md:grid-cols-2 lg:grid-cols-3',
   profile: 'grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4',
 }
 
-// Shared premium surface: hairline border, soft radius, smooth lift on hover.
-const cardBase = 'group block rounded-[var(--tk-radius)] border border-[var(--tk-line)] bg-[var(--tk-surface)] transition duration-500 hover:-translate-y-1.5 hover:shadow-[0_32px_72px_rgba(15,23,42,0.14)]'
+// Shared card surface: soft border + rounded corners + subtle lift on hover.
+const cardBase = 'group block overflow-hidden rounded-2xl border border-[var(--tk-line)] bg-[var(--tk-surface)] transition duration-300 hover:-translate-y-1 hover:border-[var(--tk-accent)] hover:shadow-[0_20px_50px_rgba(15,23,42,0.10)]'
 
 export async function EditableTaskArchiveRoute({
   task,
@@ -110,36 +110,34 @@ export function TaskArchiveView({ task, posts, pagination, category, basePath }:
   return (
     <EditableSiteShell>
       <main style={taskThemeStyle(task)} className="min-h-screen bg-[var(--tk-bg)] text-[var(--tk-text)]">
-        <header className="relative overflow-hidden border-b border-[var(--tk-line)]">
-          <div className="pointer-events-none absolute inset-x-0 -top-40 h-96 bg-[radial-gradient(60%_60%_at_50%_0%,var(--tk-glow),transparent_70%)]" />
-          <div className="relative mx-auto max-w-[var(--editable-container)] px-6 py-20 sm:py-28 lg:px-8">
-            <div className="flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.34em] text-[var(--tk-accent)]">
-              <span>{theme.kicker}</span>
-              <span className="h-1 w-1 rounded-full bg-[var(--tk-accent)] opacity-50" />
-              <span className="text-[var(--tk-muted)]">{label}</span>
-            </div>
-            <h1 className="editable-display mt-6 max-w-3xl text-balance text-[2.5rem] font-semibold leading-[1.06] tracking-[-0.03em] sm:text-5xl lg:text-6xl">
-              {voice?.headline || `Browse ${label}`}
-            </h1>
-            <p className="mt-6 max-w-2xl text-lg leading-8 text-[var(--tk-muted)]">{voice?.description || theme.note}</p>
-            {voice?.chips?.length ? (
-              <div className="mt-8 flex flex-wrap gap-2.5">
-                {voice.chips.map((chip) => (
-                  <span key={chip} className="rounded-full border border-[var(--tk-line)] bg-[var(--tk-surface)] px-3.5 py-1.5 text-xs font-medium text-[var(--tk-muted)]">{chip}</span>
-                ))}
+        <header className="border-b border-[var(--tk-line)] bg-[var(--tk-surface)]">
+          <div className="mx-auto max-w-[var(--editable-container)] px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+            <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-end">
+              <div>
+                <div className="inline-flex items-center gap-2 rounded-full border border-[var(--tk-line)] bg-[var(--tk-bg)] px-3 py-1 text-[10px] font-bold uppercase tracking-[0.22em] text-[var(--tk-accent)]">
+                  <span>{theme.kicker}</span>
+                  <span className="h-1 w-1 rounded-full bg-[var(--tk-accent)] opacity-60" />
+                  <span className="text-[var(--tk-muted)]">{label}</span>
+                </div>
+                <h1 className="editable-display mt-5 text-balance text-3xl font-bold leading-[1.08] tracking-[-0.02em] sm:text-4xl lg:text-5xl">
+                  {voice?.headline || `Browse ${label}`}
+                </h1>
+                <p className="mt-4 max-w-2xl text-base leading-7 text-[var(--tk-muted)] sm:text-lg">{voice?.description || theme.note}</p>
+                {voice?.chips?.length ? (
+                  <div className="mt-5 flex flex-wrap gap-2">
+                    {voice.chips.map((chip) => (
+                      <span key={chip} className="rounded-full bg-[var(--tk-accent-soft)] px-3 py-1 text-[11px] font-semibold text-[var(--tk-accent)]">{chip}</span>
+                    ))}
+                  </div>
+                ) : null}
               </div>
-            ) : null}
-
-            <div className="mt-12 flex flex-col gap-4 border-t border-[var(--tk-line)] pt-6 sm:flex-row sm:items-center sm:justify-between">
-              <p className="text-sm text-[var(--tk-muted)]">
-                <span className="font-semibold text-[var(--tk-text)]">{posts.length}</span> {posts.length === 1 ? 'post' : 'posts'} · {categoryLabel}
-              </p>
-              <form action={basePath} className="flex items-center gap-2.5">
+              <form action={basePath} className="flex flex-col gap-3 rounded-2xl border border-[var(--tk-line)] bg-[var(--tk-bg)] p-5">
+                <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-[var(--tk-muted)]">Filter</span>
                 <div className="relative">
                   <select
                     name="category"
                     defaultValue={category}
-                    className="h-11 appearance-none rounded-full border border-[var(--tk-line)] bg-[var(--tk-surface)] pl-4 pr-10 text-sm font-medium text-[var(--tk-text)] outline-none transition focus:border-[var(--tk-accent)]"
+                    className="h-11 w-full appearance-none rounded-xl border border-[var(--tk-line)] bg-[var(--tk-surface)] pl-4 pr-10 text-sm font-semibold text-[var(--tk-text)] outline-none transition focus:border-[var(--tk-accent)]"
                     aria-label={voice?.filterLabel || 'Filter category'}
                   >
                     <option value="all">All categories</option>
@@ -147,19 +145,22 @@ export function TaskArchiveView({ task, posts, pagination, category, basePath }:
                   </select>
                   <ChevronDown className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--tk-muted)]" />
                 </div>
-                <button className="inline-flex h-11 items-center rounded-full bg-[var(--tk-accent)] px-5 text-sm font-semibold text-[var(--tk-on-accent)] transition hover:opacity-90">Apply</button>
+                <button className="inline-flex h-11 items-center justify-center rounded-xl bg-[var(--tk-accent)] px-5 text-sm font-bold text-[var(--tk-on-accent)] transition hover:opacity-90">Apply</button>
+                <p className="mt-1 text-xs text-[var(--tk-muted)]">
+                  <span className="font-semibold text-[var(--tk-text)]">{posts.length}</span> {posts.length === 1 ? 'post' : 'posts'} · {categoryLabel}
+                </p>
               </form>
             </div>
           </div>
         </header>
 
-        <section className="mx-auto max-w-[var(--editable-container)] px-6 py-16 sm:py-20 lg:px-8">
+        <section className="mx-auto max-w-[var(--editable-container)] px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
           {posts.length ? (
             <div className={taskGrid[task]}>
               {posts.map((post, index) => <ArchivePostCard key={post.id || post.slug} post={post} task={task} basePath={basePath} index={index} />)}
             </div>
           ) : (
-            <div className="mx-auto max-w-xl rounded-[var(--tk-radius)] border border-dashed border-[var(--tk-line)] bg-[var(--tk-surface)] px-8 py-16 text-center">
+            <div className="mx-auto max-w-xl rounded-2xl border border-dashed border-[var(--tk-line)] bg-[var(--tk-surface)] px-8 py-16 text-center">
               <Search className="mx-auto h-7 w-7 text-[var(--tk-muted)]" />
               <h2 className="editable-display mt-5 text-2xl font-semibold tracking-[-0.02em]">Nothing here yet</h2>
               <p className="mt-2 text-sm leading-6 text-[var(--tk-muted)]">Try another category, or check back after new {label.toLowerCase()} are published.</p>
@@ -167,10 +168,10 @@ export function TaskArchiveView({ task, posts, pagination, category, basePath }:
           )}
 
           {posts.length ? (
-            <nav className="mt-16 flex items-center justify-center gap-3 text-sm">
-              {pagination.hasPrevPage ? <Link href={pageHref(basePath, category, page - 1)} className="rounded-full border border-[var(--tk-line)] px-5 py-2.5 font-medium transition hover:border-[var(--tk-accent)]">Previous</Link> : null}
-              <span className="rounded-full border border-[var(--tk-line)] bg-[var(--tk-surface)] px-5 py-2.5 font-medium text-[var(--tk-muted)]">Page {page} of {pagination.totalPages || 1}</span>
-              {pagination.hasNextPage ? <Link href={pageHref(basePath, category, page + 1)} className="rounded-full border border-[var(--tk-line)] px-5 py-2.5 font-medium transition hover:border-[var(--tk-accent)]">Next</Link> : null}
+            <nav className="mt-14 flex items-center justify-center gap-2 text-sm">
+              {pagination.hasPrevPage ? <Link href={pageHref(basePath, category, page - 1)} className="rounded-xl border border-[var(--tk-line)] bg-[var(--tk-surface)] px-4 py-2.5 font-semibold transition hover:border-[var(--tk-accent)] hover:text-[var(--tk-accent)]">← Previous</Link> : null}
+              <span className="rounded-xl bg-[var(--tk-accent-soft)] px-4 py-2.5 font-bold text-[var(--tk-accent)]">Page {page} of {pagination.totalPages || 1}</span>
+              {pagination.hasNextPage ? <Link href={pageHref(basePath, category, page + 1)} className="rounded-xl border border-[var(--tk-line)] bg-[var(--tk-surface)] px-4 py-2.5 font-semibold transition hover:border-[var(--tk-accent)] hover:text-[var(--tk-accent)]">Next →</Link> : null}
             </nav>
           ) : null}
         </section>
@@ -237,19 +238,18 @@ function ArticleArchiveCard({ post, href, index }: { post: SitePost; href: strin
   const image = getImage(post)
   const category = getCategory(post, 'Article')
   return (
-    <Link href={href} className={`${cardBase} overflow-hidden`}>
-      <div className="aspect-[16/10] overflow-hidden bg-[var(--tk-raised)]">
-        <img src={image} alt="" className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]" />
+    <Link href={href} className={`${cardBase} flex flex-col`}>
+      <div className="relative aspect-[16/10] overflow-hidden bg-[var(--tk-raised)]">
+        <img src={image} alt="" className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.05]" />
+        <span className="absolute left-3 top-3 rounded-full bg-[var(--tk-bg)]/90 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-[var(--tk-accent)] backdrop-blur">{category}</span>
       </div>
-      <div className="p-6 sm:p-7">
-        <div className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.22em] text-[var(--tk-accent)]">
-          <span>{category}</span>
-          <span className="text-[var(--tk-muted)]">· No. {String(index + 1).padStart(2, '0')}</span>
+      <div className="flex flex-1 flex-col p-5">
+        <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[var(--tk-muted)]">No. {String(index + 1).padStart(2, '0')}</span>
+        <h2 className="editable-display mt-2 line-clamp-2 text-lg font-bold leading-snug tracking-[-0.01em]">{post.title}</h2>
+        <p className="mt-2 line-clamp-2 flex-1 text-sm leading-6 text-[var(--tk-muted)]">{getSummary(post)}</p>
+        <div className="mt-4 border-t border-[var(--tk-line)] pt-3">
+          <CardArrow label="Read article" />
         </div>
-        <h2 className="editable-display mt-3 text-2xl font-semibold leading-snug tracking-[-0.02em]">{post.title}</h2>
-        <RatingLine post={post} />
-        <p className="mt-3 line-clamp-2 text-[15px] leading-7 text-[var(--tk-muted)]">{getSummary(post)}</p>
-        <CardArrow label="Read article" />
       </div>
     </Link>
   )
@@ -261,21 +261,23 @@ function ListingArchiveCard({ post, href }: { post: SitePost; href: string }) {
   const phone = getField(post, ['phone', 'telephone', 'mobile'])
   const website = getField(post, ['website', 'url'])
   return (
-    <Link href={href} className={`${cardBase} flex items-center gap-5 p-5 sm:p-6`}>
-      <div className="flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-[1rem] border border-[var(--tk-line)] bg-[var(--tk-raised)]">
-        {logo ? <img src={logo} alt="" className="h-full w-full object-cover" /> : <BriefcaseBusiness className="h-9 w-9 text-[var(--tk-muted)]" />}
-      </div>
-      <div className="min-w-0 flex-1">
-        <h2 className="editable-display truncate text-xl font-semibold tracking-[-0.02em]">{post.title}</h2>
-        <RatingLine post={post} />
-        <p className="mt-2 line-clamp-1 text-sm leading-6 text-[var(--tk-muted)]">{getSummary(post)}</p>
-        <div className="mt-3 flex flex-wrap gap-3 text-xs font-medium text-[var(--tk-muted)]">
-          {location ? <span className="inline-flex items-center gap-1.5"><MapPin className="h-3.5 w-3.5 text-[var(--tk-accent)]" /> {location}</span> : null}
-          {phone ? <span className="inline-flex items-center gap-1.5"><Phone className="h-3.5 w-3.5 text-[var(--tk-accent)]" /> {phone}</span> : null}
-          {website ? <span className="inline-flex items-center gap-1.5"><Globe className="h-3.5 w-3.5 text-[var(--tk-accent)]" /> Website</span> : null}
+    <Link href={href} className={`${cardBase} flex flex-col`}>
+      <div className="flex items-start gap-4 p-5">
+        <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[var(--tk-line)] bg-[var(--tk-raised)]">
+          {logo ? <img src={logo} alt="" className="h-full w-full object-cover" /> : <BriefcaseBusiness className="h-7 w-7 text-[var(--tk-muted)]" />}
         </div>
+        <div className="min-w-0 flex-1">
+          <h2 className="editable-display truncate text-lg font-bold tracking-[-0.01em]">{post.title}</h2>
+          <RatingLine post={post} />
+        </div>
+        <ArrowUpRight className="h-4 w-4 shrink-0 text-[var(--tk-muted)] transition group-hover:text-[var(--tk-accent)]" />
       </div>
-      <ArrowUpRight className="h-5 w-5 shrink-0 text-[var(--tk-muted)] transition group-hover:text-[var(--tk-accent)]" />
+      <p className="line-clamp-2 px-5 text-sm leading-6 text-[var(--tk-muted)]">{getSummary(post)}</p>
+      <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-[var(--tk-line)] bg-[var(--tk-raised)]/40 px-5 py-3 text-xs font-semibold text-[var(--tk-muted)]">
+        {location ? <span className="inline-flex items-center gap-1.5"><MapPin className="h-3.5 w-3.5 text-[var(--tk-accent)]" /> {location}</span> : null}
+        {phone ? <span className="inline-flex items-center gap-1.5"><Phone className="h-3.5 w-3.5 text-[var(--tk-accent)]" /> {phone}</span> : null}
+        {website ? <span className="inline-flex items-center gap-1.5"><Globe className="h-3.5 w-3.5 text-[var(--tk-accent)]" /> Website</span> : null}
+      </div>
     </Link>
   )
 }

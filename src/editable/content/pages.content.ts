@@ -3,19 +3,19 @@ import { slot4BrandConfig } from '@/editable/theme/brand.config'
 export const pagesContent = {
   home: {
     metadata: {
-      title: 'Stories, visuals, and discoverable content',
-      description: 'Explore articles, images, listings, and curated posts through a cleaner reading-first experience.',
+      title: 'Useful articles and story discovery',
+      description: 'Explore practical articles, guides, and insights worth knowing.',
       openGraphTitle: 'Stories, visuals, and discoverable content',
       openGraphDescription: 'Discover articles, visual posts, and connected content through a calmer reading-first experience.',
       keywords: ['story platform', 'article site', 'visual content', 'content discovery'],
     },
     hero: {
-      badge: 'Latest stories and visuals',
-      title: ['A thoughtful home for', 'stories, visuals, and discovery.'],
-      description: 'Explore fresh articles, image-led posts, and discoverable content across the platform through a calmer and clearer browsing experience.',
+      badge: 'Fresh ideas and useful reads',
+      title: ['Ideas to explore.', 'Stories worth reading.'],
+      description: 'Browse practical articles, guides, and insights in one lively discovery hub.',
       primaryCta: { label: 'Read latest stories', href: '/article' },
       secondaryCta: { label: 'Explore visuals', href: '/image' },
-      searchPlaceholder: 'Search stories, visuals, listings, and more',
+      searchPlaceholder: 'Search stories, visuals, guides, and more',
       focusLabel: 'Focus',
       featureCardBadge: 'latest cover rotation',
       featureCardTitle: 'Latest posts shape the visual identity of the homepage.',
@@ -27,12 +27,12 @@ export const pagesContent = {
       paragraphs: [
         'This site brings together article-style reading, visual browsing, and structured discovery so visitors can move naturally between different content types.',
         'Instead of separating stories, visuals, and supporting resources into disconnected surfaces, the platform keeps them connected in one place with consistent navigation and easier exploration.',
-        'Whether someone starts with a story, an image-led post, a listing, or a resource page, they can keep discovering related content without friction.',
+        'Whether someone starts with a story, an image-led post, or a resource page, they can keep discovering related content without friction.',
       ],
       sideBadge: 'At a glance',
       sidePoints: [
         'Reading-first homepage with stronger emphasis on stories and imagery.',
-        'Connected sections for articles, visuals, listings, and supporting resources.',
+        'Connected sections for articles, visuals, and supporting resources.',
         'Cleaner browsing rhythm designed to make exploration feel easier.',
         'Lightweight interactions that keep the experience fast and readable.',
       ],
@@ -42,7 +42,7 @@ export const pagesContent = {
     cta: {
       badge: 'Start exploring',
       title: 'Explore articles, visuals, and resources through one connected experience.',
-      description: 'Move between articles, image-led posts, listings, and resources through one clearer and more connected visual system.',
+      description: 'Move between articles, image-led posts, and resources through one clearer and more connected visual system.',
       primaryCta: { label: 'Browse Articles', href: '/article' },
       secondaryCta: { label: 'Contact Sales', href: '/contact' },
     },
