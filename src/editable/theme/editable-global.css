@@ -97,9 +97,17 @@ body {
 }
 
 ::selection {
-  background: color-mix(in oklab, var(--slot4-accent-fill) 28%, transparent);
-  color: var(--slot4-page-text);
+  background: #ffe64b;
+  color: #241538;
 }
+
+@keyframes yy-marquee { to { transform: translateX(-50%); } }
+@keyframes yy-float { 50% { transform: translateY(-10px) rotate(.4deg); } }
+.yy-marquee-track { animation: yy-marquee 34s linear infinite; }
+.yy-marquee:hover .yy-marquee-track { animation-play-state: paused; }
+.yy-float { animation: yy-float 5s ease-in-out infinite; }
+.yy-hero { background: radial-gradient(circle at 75% 30%, #9259ee 0, transparent 28%), linear-gradient(135deg,#7e50dc 0%,#6220ce 48%,#2f0c78 100%); }
+.yy-skyline { opacity:.18; background: linear-gradient(90deg,transparent 2%,#c6a8ff 2% 7%,transparent 7% 10%,#c6a8ff 10% 16%,transparent 16% 19%,#c6a8ff 19% 27%,transparent 27% 31%,#c6a8ff 31% 37%,transparent 37% 44%,#c6a8ff 44% 51%,transparent 51% 58%,#c6a8ff 58% 66%,transparent 66% 72%,#c6a8ff 72% 80%,transparent 80%); clip-path: polygon(0 48%,6% 48%,6% 20%,11% 20%,11% 54%,18% 54%,18% 32%,27% 32%,27% 63%,34% 63%,34% 10%,42% 10%,42% 50%,49% 50%,49% 29%,57% 29%,57% 67%,65% 67%,65% 38%,74% 38%,74% 55%,82% 55%,82% 18%,91% 18%,91% 42%,100% 42%,100% 100%,0 100%); }
 
 ::-webkit-scrollbar-track {
   background: color-mix(in oklab, var(--slot4-page-bg) 88%, black);
