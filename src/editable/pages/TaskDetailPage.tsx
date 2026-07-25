@@ -189,64 +189,109 @@ function BackLink({ task }: { task: TaskKey }) {
   )
 }
 
-// ----- Article: a quiet, centred reading column -----
+// ----- Article: hero image with title overlay, then reading column with sticky meta -----
 function ArticleDetail({ post, related, comments }: { post: SitePost; related: SitePost[]; comments: Array<{ id: string; name: string; comment: string; createdAt: string }> }) {
   const images = getImages(post)
+  const cover = images[0]
+  const category = categoryOf(post, 'Article')
   return (
     <>
-      <article className="mx-auto max-w-4xl px-6 py-14 sm:py-20">
-        <BackLink task="article" />
-        <p className="mt-10 text-xs font-medium uppercase tracking-[0.28em] text-[var(--tk-accent)]">{categoryOf(post, 'Article')}</p>
-        <h1 className="editable-display mt-5 text-balance text-4xl font-semibold leading-[1.06] tracking-[-0.03em] sm:text-5xl lg:text-[3.4rem]">{post.title}</h1>
-        <div className="mt-6 text-sm text-[var(--tk-muted)]">
-          <span>{SITE_CONFIG.name}</span>
+      {cover ? (
+        <div className="relative overflow-hidden border-b border-[var(--tk-line)] bg-[var(--tk-raised)]">
+          <img src={cover} alt="" className="h-[42vh] min-h-72 w-full object-cover sm:h-[52vh]" />
+          <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_40%,rgba(0,0,0,0.75))]" />
+          <div className="absolute inset-x-0 bottom-0">
+            <div className="mx-auto max-w-4xl px-6 pb-10 sm:pb-14">
+              <span className="inline-flex rounded-full bg-[var(--tk-accent)] px-3 py-1 text-[10px] font-bold uppercase tracking-[0.22em] text-[var(--tk-on-accent)]">{category}</span>
+              <h1 className="editable-display mt-4 text-balance text-3xl font-bold leading-[1.08] tracking-[-0.02em] text-white sm:text-4xl lg:text-5xl">{post.title}</h1>
+            </div>
+          </div>
         </div>
-        {images[0] ? <img src={images[0]} alt="" className="mt-10 aspect-[16/9] w-full rounded-[var(--tk-radius)] border border-[var(--tk-line)] object-cover" /> : null}
-        <BodyContent post={post} />
-        <EditableArticleComments slug={post.slug} comments={comments} />
-      </article>
+      ) : null}
+      <section className="mx-auto max-w-[var(--editable-container)] px-6 py-12 sm:py-16 lg:px-8">
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_280px]">
+          <article className="min-w-0">
+            <BackLink task="article" />
+            {!cover ? (
+              <>
+                <p className="mt-8 text-xs font-bold uppercase tracking-[0.22em] text-[var(--tk-accent)]">{category}</p>
+                <h1 className="editable-display mt-4 text-balance text-3xl font-bold leading-[1.08] tracking-[-0.02em] sm:text-4xl lg:text-5xl">{post.title}</h1>
+              </>
+            ) : null}
+            {leadText(post) ? <p className="mt-6 text-lg leading-8 text-[var(--tk-muted)] sm:text-xl">{leadText(post)}</p> : null}
+            <BodyContent post={post} />
+            <EditableArticleComments slug={post.slug} comments={comments} />
+          </article>
+          <aside className="lg:sticky lg:top-24 lg:self-start">
+            <div className="rounded-2xl border border-[var(--tk-line)] bg-[var(--tk-surface)] p-5">
+              <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[var(--tk-muted)]">Published by</p>
+              <p className="mt-2 text-base font-bold">{SITE_CONFIG.name}</p>
+              <div className="mt-4 border-t border-[var(--tk-line)] pt-4">
+                <DetailMeta post={post} category={category} />
+              </div>
+            </div>
+            <div className="mt-5">
+              <RelatedPanel task="article" post={post} related={related} />
+            </div>
+          </aside>
+        </div>
+      </section>
       <RelatedStrip task="article" related={related} />
     </>
   )
 }
 
-// ----- Listing: a precise directory record -----
+// ----- Listing: banner header with overlapping logo card, then two-column body -----
 function ListingDetail({ post, related }: { post: SitePost; related: SitePost[] }) {
   const images = getImages(post)
   const logo = images[0]
+  const cover = images[1] || images[0]
   const address = getField(post, ['address', 'location', 'city'])
   const phone = getField(post, ['phone', 'telephone', 'mobile'])
   const email = getField(post, ['email'])
   const website = getField(post, ['website', 'url'])
+  const category = getField(post, ['category'])
   const mapSrc = mapSrcFor(post)
   return (
-    <section className="mx-auto max-w-[var(--editable-container)] px-6 py-14 sm:py-20 lg:px-8">
-      <BackLink task="listing" />
-      <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,1fr)_380px]">
-        <article className="min-w-0">
-          <div className="flex flex-col gap-6 sm:flex-row sm:items-center">
-            <div className="flex h-28 w-28 shrink-0 items-center justify-center overflow-hidden rounded-[var(--tk-radius)] border border-[var(--tk-line)] bg-[var(--tk-raised)]">
+    <>
+      <div className="relative">
+        <div className="h-56 w-full overflow-hidden bg-[linear-gradient(135deg,var(--tk-accent-soft),var(--tk-raised))] sm:h-64">
+          {cover ? <img src={cover} alt="" className="h-full w-full object-cover opacity-60" /> : null}
+        </div>
+        <div className="mx-auto max-w-[var(--editable-container)] px-4 sm:px-6 lg:px-8">
+          <div className="-mt-16 flex flex-col gap-5 rounded-2xl border border-[var(--tk-line)] bg-[var(--tk-surface)] p-6 shadow-[0_20px_50px_rgba(15,23,42,0.10)] sm:flex-row sm:items-center sm:gap-6 sm:p-7">
+            <div className="flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-[var(--tk-line)] bg-[var(--tk-bg)] sm:h-28 sm:w-28">
               {logo ? <img src={logo} alt="" className="h-full w-full object-cover" /> : <Building2 className="h-12 w-12 text-[var(--tk-muted)]" />}
             </div>
-            <div className="min-w-0">
+            <div className="min-w-0 flex-1">
               <Kicker task="listing">Business listing</Kicker>
-              <h1 className="editable-display mt-4 text-4xl font-semibold leading-[1.04] tracking-[-0.03em] sm:text-5xl">{post.title}</h1>
-              <DetailMeta post={post} category={getField(post, ['category'])} />
+              <h1 className="editable-display mt-2 text-3xl font-bold leading-[1.06] tracking-[-0.02em] sm:text-4xl">{post.title}</h1>
+              <DetailMeta post={post} category={category} />
+            </div>
+            <div className="flex flex-wrap gap-2 sm:flex-col sm:items-end">
+              {website ? <Link href={website} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[var(--tk-accent)] px-4 py-2 text-sm font-bold text-[var(--tk-on-accent)] transition hover:opacity-90"><Globe2 className="h-4 w-4" /> Visit site</Link> : null}
+              {phone ? <a href={`tel:${phone}`} className="inline-flex items-center gap-2 rounded-full border border-[var(--tk-line)] px-4 py-2 text-sm font-bold transition hover:border-[var(--tk-accent)]"><Phone className="h-4 w-4" /> Call</a> : null}
             </div>
           </div>
-          {leadText(post) ? <p className="mt-7 max-w-2xl text-lg leading-8 text-[var(--tk-muted)]">{leadText(post)}</p> : null}
-          <InfoGrid items={[['Location', address, MapPin], ['Phone', phone, Phone], ['Email', email, Mail], ['Website', website, Globe2]]} />
-          <Divider />
-          <BodyContent post={post} />
-          <ImageStrip images={images.slice(1)} label="Showcase" />
-        </article>
-        <aside className="space-y-6 lg:sticky lg:top-24 lg:self-start">
-          {mapSrc ? <MapBox src={mapSrc} label={address || post.title} /> : null}
-          <ContactAction website={website} phone={phone} email={email} />
-          <RelatedPanel task="listing" post={post} related={related} />
-        </aside>
+        </div>
       </div>
-    </section>
+      <section className="mx-auto max-w-[var(--editable-container)] px-4 pb-16 pt-10 sm:px-6 sm:pt-14 lg:px-8">
+        <BackLink task="listing" />
+        <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,1fr)_360px]">
+          <article className="min-w-0">
+            {leadText(post) ? <p className="text-lg leading-8 text-[var(--tk-muted)]">{leadText(post)}</p> : null}
+            <InfoGrid items={[['Location', address, MapPin], ['Phone', phone, Phone], ['Email', email, Mail], ['Website', website, Globe2]]} />
+            <Divider />
+            <BodyContent post={post} />
+            <ImageStrip images={images.slice(2)} label="Showcase" />
+          </article>
+          <aside className="space-y-6 lg:sticky lg:top-24 lg:self-start">
+            {mapSrc ? <MapBox src={mapSrc} label={address || post.title} /> : null}
+            <RelatedPanel task="listing" post={post} related={related} />
+          </aside>
+        </div>
+      </section>
+    </>
   )
 }
 

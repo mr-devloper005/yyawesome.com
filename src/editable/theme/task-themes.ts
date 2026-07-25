@@ -32,7 +32,7 @@ export type TaskTheme = {
   radius: string
 }
 
-const YELP_FONT = "'Inter', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif"
+const YELP_FONT = "'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif"
 
 // Shared Yelp palette — every task inherits this; only kicker/note differ.
 const base = {
@@ -42,13 +42,13 @@ const base = {
   bg: '#ffffff',
   surface: '#ffffff',
   raised: '#f7f7f7',
-  text: '#1a1a1a',
-  muted: '#6b6b6b',
-  line: '#e6e6e6',
-  accent: '#d32323',
-  accentSoft: '#fdecec',
+  text: '#23162f',
+  muted: '#716779',
+  line: '#e3dbea',
+  accent: '#6900df',
+  accentSoft: '#efe5fb',
   onAccent: '#ffffff',
-  glow: 'rgba(211,35,35,0.06)',
+  glow: 'rgba(105,0,223,0.11)',
   radius: '0.75rem',
 } satisfies Omit<TaskTheme, 'kicker' | 'note'>
 
